@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# =============================================================================
+# agentctl — environnements isolés pour agents IA de dev (tous outils).
+# Chaque tâche = 1 worktree git + 1 stack Docker aux ports décalés,
+# avec au plus AGENTCTL_MAX_SLOTS (5) agents actifs en même temps.
+# Documentation : <kit>/skills.md
+# =============================================================================
+set -uo pipefail
+
+# 1. Localisation du kit (résout les liens symboliques, ex. ~/.local/bin/agentctl)
+_resolve_self() {
+  local src="$1" dir
+  while [ -L "$src" ]; do
+    dir="$(cd -P "$(dirname "$src")" && pwd)"
+    src="$(readlink "$src")"
+    case "$src" in /*) ;; *) src="$dir/$src" ;; esac
+  done
+  cd -P "$(dirname "$src")/.." && pwd
+}
+AGENTS_HOME="${AGENTS_HOME:-$(_resolve_self "${BASH_SOURCE[0]}")}"
+export AGENTS_HOME
+
+# 2. Chargement des modules
+for _module in common slots worktree docker cleanup commands; do
+  # shellcheck disable=SC1090
+  . "$AGENTS_HOME/lib/$_module.sh"
+done
+
+usage() {
+  cat <<EOF
+agentctl — worktree + Docker isolés par agent (max $AGENTCTL_MAX_SLOTS en parallèle)
+
+Usage : agentctl <commande> [options]      (depuis le dossier d'un projet git)
+
+Cycle de vie d'une tâche
+  start <tâche> [--role R] [--base REF] [--no-docker] [--no-setup]
+                       Réserve un slot, crée/reprend le worktree agent/<tâche>,
+                       lance la stack Docker isolée et affiche ports + chemins.
+  stop <tâche> [--purge] [--remove [--force]]  |  stop --all
+                       Arrête Docker et libère le slot. Le worktree est gardé
+                       pour la review (--purge : volumes ; --remove : worktree).
+  compose <tâche> <args…>  docker compose dans l'environnement de l'agent.
+  run <tâche> -- <cmd>     Commande shell dans le worktree avec son .agent.env.
+  env <tâche>              Affiche le .agent.env de la tâche.
+
+Suivi et review
+  list                 Agents actifs (tous projets).
+  tasks                Toutes les tâches du projet, avec verdict de review.
+  agents [--claude|--gemini|--copilot]
+                       Agents installés dans chaque outil (filtrable par outil).
+  review <tâche>       Contexte de review pour le lead dev (diff, chemins).
+  pr <tâche> [--review FICHIER] [--draft]
+                       Push + PR GitHub (gh) + publication de la review.
+
+Maintenance
+  init                 Génère .agents.conf pour le projet courant.
+  doctor               Vérifie les outils et la compatibilité Docker du projet.
+  gc [--idle-hours N]  Ferme les stacks orphelines, fantômes ou inactives
+                       depuis N h (défaut 4, auto à chaque start).
+
+Option commune : --project <chemin> pour viser un projet hors du dossier courant.
+EOF
+}
+
+# 3. Aiguillage
+main() {
+  local cmd="${1:-help}"
+  [ $# -gt 0 ] && shift
+  case "$cmd" in
+    start)   cmd_start "$@" ;;
+    stop)    cmd_stop "$@" ;;
+    compose) cmd_compose "$@" ;;
+    run)     cmd_run "$@" ;;
+    env)     cmd_env "$@" ;;
+    list|ls) cmd_list ;;
+    tasks)   cmd_tasks "$@" ;;
+    agents)  cmd_agents "$@" ;;
+    review)  cmd_review "$@" ;;
+    pr)      cmd_pr "$@" ;;
+    init)    cmd_init "$@" ;;
+    doctor)  cmd_doctor "$@" ;;
+    gc)      cmd_gc "$@" ;;
+    help|-h|--help) usage ;;
+    *) usage >&2; die "Commande inconnue : $cmd" ;;
+  esac
+}
+
+main "$@"

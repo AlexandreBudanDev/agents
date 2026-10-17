@@ -1,0 +1,10 @@
+# État local d'agentctl (slots actifs)
+.state/
+# Worktrees des agents (le code vit dans les dépôts des projets)
+workspaces/
+# Fichiers générés par ./install.sh
+dist/
+# Reviews : locales par défaut (peuvent contenir du code privé des projets).
+# Retire cette ligne pour les versionner avec le kit.
+reviews/
+.DS_Store
