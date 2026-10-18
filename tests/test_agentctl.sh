@@ -112,10 +112,11 @@ check "stop --all libère tout" '"$A" list 2>/dev/null | grep -q "^0/5"'
 echo "== agents installés"
 mkdir -p "$TMP/home/.claude/agents"
 ln -s "$KIT/dist/claude/dev.md" "$TMP/home/.claude/agents/dev.md"
-printf 'x\n<!-- agents-kit -->\n' > "$TMP/home/.claude/agents/lead-dev.md"
+printf -- '---\ndescription: "Relecteur. Détails."\n<!-- agents-kit -->\n' > "$TMP/home/.claude/agents/lead-dev.md"
 printf 'perso\n' > "$TMP/home/.claude/agents/mien.md"
 AG="$(HOME="$TMP/home" "$A" agents 2>&1)"
 check "agents liste lien et copie" 'echo "$AG" | grep -q "^claude *dev *lien" && echo "$AG" | grep -q "^claude *lead-dev *copie"'
+check "agents affiche la première phrase de la description" 'echo "$AG" | grep -q "lead-dev *copie *Relecteur\.$"'
 check "agents ignore les fichiers hors kit" '! echo "$AG" | grep -q mien'
 check "agents signale une installation vide" 'HOME="$TMP/empty" "$A" agents 2>&1 | grep -q "Aucun agent"'
 mkdir -p "$TMP/home/.gemini/agents"

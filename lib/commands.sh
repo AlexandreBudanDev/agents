@@ -170,14 +170,14 @@ cmd_list() {
 
 # --- agents : définitions installées par install.sh dans chaque outil -------
 cmd_agents() {
-  local tool dir f mode n=0 tools=""
+  local tool dir f mode desc n=0 tools=""
   while [ $# -gt 0 ]; do
     case "$1" in
       --claude|--gemini|--copilot) tools="$tools ${1#--}"; shift ;;
       *) die "Option inconnue pour agents : $1 (--claude, --gemini, --copilot)" ;;
     esac
   done
-  printf '%-8s %-24s %s\n' OUTIL AGENT MODE
+  printf '%-8s %-24s %-6s %s\n' OUTIL AGENT MODE DESCRIPTION
   for tool in ${tools:-claude gemini copilot}; do   # mêmes dossiers que TARGETS dans install.sh
     dir="$HOME/.$tool/agents"
     for f in "$dir"/*; do
@@ -188,8 +188,10 @@ cmd_agents() {
       else
         continue
       fi
+      # Première phrase du champ description du frontmatter.
+      desc="$(sed -n 's/^description: *"\{0,1\}\([^.]*\.\{0,1\}\).*/\1/p' "$f" | head -1)"
       f="$(basename "$f")"
-      printf '%-8s %-24s %s\n' "$tool" "${f%%.*}" "$mode"
+      printf '%-8s %-24s %-6s %s\n' "$tool" "${f%%.*}" "$mode" "$desc"
       n=$((n + 1))
     done
   done
