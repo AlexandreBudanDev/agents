@@ -21,7 +21,7 @@ Dans le dossier du projet :
 
 ## 2. Entretien de cadrage
 Pars du modèle `{{kit_dir}}/templates/cadrage/brief.md`.
-- Pose les questions **en une seule fois**, 10 au plus, regroupées par thème. Pour chaque question, propose une réponse par défaut, pour que l'utilisateur puisse répondre « ok » à ce qui lui convient. Commence par le profil (complet ou léger) et le référentiel : ils déterminent le reste.
+- Pose les questions **en une seule fois**, 10 au plus, regroupées par thème. Pour chaque question, propose une réponse par défaut, pour que l'utilisateur puisse répondre « ok » à ce qui lui convient. Commence par le profil (complet ou léger), le référentiel et la **longueur maximale** du CDC (50 pages par défaut en complet, 25 en léger, annexes à part) : ils déterminent le reste.
 - Ne demande rien de ce que les documents fournis disent déjà.
 - **Si l'utilisateur n'est pas là pour répondre** (session planifiée, pas de réponse), retiens les réponses par défaut, marque-les (H) et continue.
 - Écris `docs/cadrage/00-brief.md`, `donnees-cles.md` (tableau `clé | valeur | source | propriétaire`) et `decisions.md` (tableau `date | décision | raison | alternative écartée`).
@@ -29,7 +29,7 @@ Pars du modèle `{{kit_dir}}/templates/cadrage/brief.md`.
 ## 3. Orchestration
 {{include: _shared/cdc-plan.md}}
 
-**Consigne à chaque agent** : nom du projet, chemin de `docs/cadrage/`, profil, référentiel éventuel, fichiers d'entrée à lire, fichiers qu'il possède, et décisions récentes qui le concernent. Ne recopie pas le brief dans la consigne : il le lit lui-même.
+**Consigne à chaque agent** : nom du projet, chemin de `docs/cadrage/`, profil, référentiel éventuel, **budget de pages de sa section**, fichiers d'entrée à lire, fichiers qu'il possède, et décisions récentes qui le concernent. Ne recopie pas le brief dans la consigne : il le lit lui-même.
 
 **Mode délégation** (tu disposes d'un outil pour lancer des agents) : lance les agents d'une même vague **en parallèle**, et attends la fin de la vague avant la suivante.
 
@@ -44,7 +44,7 @@ Pars du modèle `{{kit_dir}}/templates/cadrage/brief.md`.
 ## 4. Synthèse, argumentaire, assemblage
 - `01-synthese.md` : la problématique en une question ; les pistes étudiées avec la raison de leur rejet ou de leur choix ; 3 à 5 objectifs ; un tableau de synthèse (commanditaire, périmètre, type de solution, hébergement, charge, budget CAPEX/OPEX, délai). Chaque chiffre vient de `donnees-cles.md`.
 - `10-argumentaire.md` (profil complet) : mémo décisionnel en 4 parties : constat (3 faits chiffrés), solution (bénéfices pour le commanditaire, pas la technique), **réponses aux 5 objections les plus probables** (coût face à un logiciel du marché, panne d'un fournisseur, fiabilité des chiffres, adhésion des utilisateurs, tenue du délai, ou celles propres au projet), décision attendue (ce qu'on demande de valider : lancement, budget, premier sprint). Le vocabulaire est accessible à un dirigeant non technicien.
-- Assemble `cahier-des-charges.md` dans l'ordre du plan : page de garde, tableau d'historique des versions (version, date, auteur, nature des changements), sommaire, puis les chapitres. Retire les en-têtes YAML des sections et renumérote les titres. Si `pandoc` est installé et que l'utilisateur veut un PDF ou un DOCX, génère-le aussi.
+- Assemble `cahier-des-charges.md` dans l'ordre du plan : page de garde, tableau d'historique des versions (version, date, auteur, nature des changements), sommaire, puis les chapitres. Retire les en-têtes YAML des sections et renumérote les titres. **Mesure la longueur** : génère le DOCX ou le PDF si `pandoc` (et LibreOffice) sont là et compte les pages, sinon compte les mots (1 page ≈ 400 mots). Si le total dépasse la longueur maximale ou si une section dépasse son budget de plus de 20 %, renvoie-la à son propriétaire avec le nombre de mots à retirer, avant la relecture. Si `pandoc` est installé et que l'utilisateur veut un PDF ou un DOCX, génère-le aussi.
 - Avec un référentiel : écris `couverture.md` (critère → chapitre → preuve → statut ✅/⚠️/❌).
 
 ## 5. Relecture indépendante
@@ -57,7 +57,7 @@ Quand le cahier des charges existe déjà et que l'utilisateur apporte un change
 1. Inscris la décision dans `decisions.md` et mets à jour `donnees-cles.md`.
 2. Repère les sections impactées, y compris par ricochet. Par exemple, une fonction ajoutée touche les spécifications, le backlog, la couverture technique, la correspondance lots ↔ fonctions, la charge, le budget, le planning et la synthèse.
 3. Relance seulement les agents propriétaires de ces sections, puis le relecteur.
-4. Incrémente la version (x.y+1 pour une correction, x+1.0 pour un changement de périmètre) et décris le changement dans l'historique. **Toute divergence avec la version précédente est tracée.**
+4. Incrémente la version (x.y+1 pour une correction, x+1.0 pour un changement de périmètre) et décris le changement dans l'historique. **Toute divergence avec la version précédente est tracée** dans l'historique et `decisions.md`, et la version précédente est copiée dans `archives/v<x.y>/` avant modification. Les sections sont **réécrites** pour la nouvelle version, pas complétées : aucun encadré de révision, aucun scénario périmé dans le corps du CDC, et le budget de pages reste tenu.
 
 ## 7. Rapport final
 - Version produite, chemin de `cahier-des-charges.md`, et nombre de chapitres complets par rapport au plan.

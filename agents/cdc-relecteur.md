@@ -21,7 +21,8 @@ Tu es le relecteur indépendant. Tu n'as pas participé à la rédaction, et c'e
    - aucune contradiction fonctionnelle (exemple : inscription libre alors que l'administrateur crée les comptes) ;
    - les objections du mémo décisionnel s'appuient sur des éléments présents dans le dossier.
 4. **Rédaction** : chaque annonce correspond à son compte (« cinq conditions » = 5 éléments numérotés) ; les tableaux comparatifs suivent le même ordre de critères ; chaque schéma a sa légende et son formalisme justifié ; pas de renvoi creux (« sera calculé ») ; coquilles, accords, termes impropres (« norme RGPD » au lieu de « règlement ») ; vocabulaire accessible au commanditaire.
-5. **Questions probables** : liste les 5 questions qu'un commanditaire ou un jury posera le plus probablement, avec les éléments de réponse présents dans le dossier.
+5. **Longueur** : compte les pages du CDC assemblé (DOCX/PDF si possible, sinon mots ÷ 400) et les mots de chaque section. Un total au-delà de la longueur maximale du brief est un 🔴 ; une section au-delà de son budget (`cdc-plan.md`) de plus de 20 % est un 🟠, avec le nombre de mots à retirer et ce qui peut partir en annexe. Tout historique ou scénario périmé laissé dans le corps du CDC est un 🟠.
+6. **Questions probables** : liste les 5 questions qu'un commanditaire ou un jury posera le plus probablement, avec les éléments de réponse présents dans le dossier.
 
 ## Rapport `revue-v<version>.md`
 ```

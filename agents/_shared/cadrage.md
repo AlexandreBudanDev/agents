@@ -17,6 +17,12 @@ sources: [00-brief.md, <document fourni>, <URL consultée le JJ/MM/AAAA>]
 ---
 ```
 
+### Longueur (budget de pages)
+- Le cahier des charges assemblé ne dépasse pas la **longueur maximale du brief** (50 pages par défaut pour le profil complet, 25 pour le léger), **annexes non comprises**. Chaque section a un **budget de pages** dans le plan type (`cdc-plan.md`). Repère : 1 page ≈ 400 mots, tableaux compris.
+- Écris l'essentiel pour décider : constats, choix, raisons, chiffres. Ce qui sert à vérifier mais pas à décider va en **annexe**, dans un fichier à part : backlog détaillé, scripts de calcul et leurs résultats, listes longues d'hypothèses ou de sources, matrices complètes. La section y renvoie par son chemin.
+- **Pas d'historique dans une section.** Une section décrit la version en vigueur. Les versions précédentes sont tracées dans l'historique du CDC et dans `decisions.md`, et archivées dans `archives/v<x.y>/` par `lead-project`. Pas d'encadré « Révision », pas de colonnes « ancien / nouveau », pas de scénarios écartés détaillés : une ligne suffit pour une alternative écartée et sa raison.
+- Avant ton rapport, compte tes mots (`wc -w`, en-tête YAML exclu) et compare au budget. Au-delà, coupe avant de rendre.
+
 ### Faits, hypothèses, chiffres
 - Un fait sur le client ou le projet vient du brief, d'un document fourni ou d'une source citée. Sinon, c'est une **hypothèse** : marque-la **(H)** dans le texte et reprends-la dans la section « Hypothèses » en fin de fichier. N'invente jamais un chiffre présenté comme un fait.
 - Les chiffres clés (budget, plafond, effectifs, volumes, nombre de fonctions, charge, durée, coûts) vivent dans `donnees-cles.md`, tenu par `lead-project`. Reprends-les **à l'identique**. Si tu en produis un nouveau, propose-le dans ton rapport sous la forme `clé = valeur (source)`.
@@ -38,6 +44,7 @@ sources: [00-brief.md, <document fourni>, <URL consultée le JJ/MM/AAAA>]
 ```
 ### <agent> — <section>
 **Fichiers écrits** : chemins.
+**Longueur** : N mots pour un budget de B pages (≈ B × 400 mots).
 **Résumé** : 2-3 phrases.
 **Chiffres clés proposés** : clé = valeur (source) — ou « aucun ».
 **Hypothèses** : liste courte (H1, H2…).

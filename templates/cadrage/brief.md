@@ -11,6 +11,7 @@ sources: [entretien de cadrage du JJ/MM/AAAA]
 ## Paramètres de production
 - Profil : complet | léger
 - Référentiel d'évaluation : aucun | <chemin, ex. templates/referentiels/rncp39583-bloc1.md>
+- Longueur maximale du CDC : 50 pages (complet) | 25 pages (léger), annexes non comprises
 - Dossier de sortie : docs/cadrage/
 - Livrable final : Markdown | + PDF/DOCX (pandoc) | + support de présentation (canva-designer, sur demande)
 - Langue : français (code et identifiants en anglais)
