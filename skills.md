@@ -67,7 +67,7 @@ Tous les agents de dev partagent le même workflow (`agents/_shared/workflow.md`
 | `cdc-veille` | Stratégie, outils, sources, évolutions réelles classées par impact (`11`) | hérité |
 | `cdc-relecteur` | Revue indépendante : complétude, recalculs, cohérence, 🔴/🟠/⚪ (`revue-v*.md`) | `opus` |
 
-Le plan type, les vagues et les profils (complet / léger) sont dans `agents/_shared/cdc-plan.md`. Les règles de rédaction communes, issues des revues du CDC NovaPulse, sont dans `agents/_shared/cadrage.md`. Le modèle du brief est `templates/cadrage/brief.md`. Les référentiels d'évaluation sont dans `templates/referentiels/` (par exemple `rncp39583-bloc1.md`).
+Le plan type, les vagues, les profils (complet / léger) et le **budget de pages par chapitre** (50 pages en complet, 25 en léger, annexes à part) sont dans `agents/_shared/cdc-plan.md`. Les règles de rédaction communes, issues des revues du CDC NovaPulse, sont dans `agents/_shared/cadrage.md`. Le modèle du brief est `templates/cadrage/brief.md`. Les référentiels d'évaluation sont dans `templates/referentiels/` (par exemple `rncp39583-bloc1.md`).
 
 ### Outillage de projet (indépendant du cadrage)
 
